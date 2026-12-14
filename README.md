@@ -1,29 +1,19 @@
-# Moments — editorial site
+# Moments by Solal Haimovici
 
-A static site for Solal Haimovici's private dinners and supper clubs. The white background, Newsreader typography, red wordmark and asymmetrical photography are intentional. There is no build step or external JavaScript dependency.
+A static site for Solal’s private dinners, supper clubs and events. No build step or external JavaScript dependencies. Serve this directory with `python3 -m http.server 4173` for a local preview. GitHub Pages serves the root of the repository.
 
-## Preview and publish
+## Updating the page
 
-Run `python3 -m http.server 4173` in this directory and open `http://localhost:4173`.
+- The invitation, email links, social profiles and gallery live in `index.html`. The next Italian supper club has no confirmed date or location. “Join the list” opens an email to Solal.
+- Photos are local copies of the existing Moments images from ImageKit and Stepzach/moments. The small and expanded gallery views share the same image. Update both the image source and its enclosing link when replacing one. The old `images.js` file is unused.
+- The opening place setting and dishes are AI-generated illustrations of a possible dinner, separate from the gallery. They do not document Solal’s cooking or promise a fixed menu. The landscape and portrait backgrounds are `assets/table.webp` and `assets/table-portrait.webp`. The plate centre and size are set in `styles.css`.
+- `assets/courses.webp` is a two-by-two image on white, with starter and pasta above dessert and crumbs. Each quadrant blends into the plate. The steps and accessible captions are in the same order in `index.html`. The final caption and crumbs share the last step.
+- The top-level anchors from the previous design still work. The former process section is now part of Experiences.
 
-Upload `index.html`, `styles.css`, `script.js` and `assets/` to a static host. The page loads `script.js` for navigation; keep that file alongside the HTML.
+## Interaction checks
 
-## Photography and content
+Run `node --check script.js` and `git diff --check`. Check the following in both portrait and landscape layouts.
 
-Photo URLs and alternative text are in `index.html`. Edit the corresponding `<img>` there to change a photograph. `images.js` is a legacy configuration file and is not loaded by the page.
-
-The next supper club currently says its location and date will be announced. Confirm those details with Solal before announcing bookings. Gallery captions use general wording where event names have not been supplied.
-
-Booking, contact and “Join the list” links open an email to `Solal.haimovici@gmail.com`; the list is not a connected newsletter signup. Instagram links point to `@mmmoments.fr` and `@solalhaimovici`.
-
-## Responsive navigation
-
-- Desktop keeps the original full-screen spreads and scroll snapping.
-- At 960px and below, sections have a minimum height of 760px so short phones can scroll through the same composition without shrinking copy or hiding extra photographs. The conflicting tiny-screen overrides have been removed.
-- The mobile menu fades and slides in and out, with gently staggered links. Reduced-motion preferences disable transitions and smooth scrolling.
-- The visible section's link is bold in both menus and has `aria-current="location"`. “How it works” belongs to Experiences; the home spread has no selected section link.
-- Escape closes the menu and restores focus. Tab stays within an open menu, background content is inert, and choosing a section moves focus to that section without adding a URL fragment.
-
-## Review checks
-
-Check portrait phones (320 × 568, 375 × 667, 390 × 844), landscape (844 × 390), tablet (768 × 1024), the 960/961px breakpoint, and desktop (1440 × 900). Verify section highlighting while scrolling in both directions, repeated menu toggles, Escape/Tab, resizing an open menu, and all section links. Run `node --check script.js` and `git diff --check` before committing.
+- Scroll in both directions, jump to a course, use the arrows and skip directly to a section. With reduced motion or on short landscape screens, change course with the controls instead of scrolling.
+- Open the menu on a phone. Check Tab, Shift+Tab, Escape and focus after choosing a section. Switch the colour theme and reload.
+- Open each experience, swipe the gallery, and check full-size photos with arrow keys and Escape. Verify the two types of enquiry and the supper club email link.
