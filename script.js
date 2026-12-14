@@ -81,7 +81,7 @@
   const next = $('.course-bar .next');
   const last = steps.length - 1;
   let travel = 0;
-  let current = -1;
+  let current = 0;
   let activeSection;
   let queued = false;
   let lastPosition = -1;
@@ -117,10 +117,8 @@
     });
     const selected = Math.round(position);
     if (selected === current) return;
-    if (current !== -1) {
-      steps[current].removeAttribute('aria-current');
-      captions[current].hidden = true;
-    }
+    steps[current].removeAttribute('aria-current');
+    captions[current].hidden = true;
     current = selected;
     steps[current].setAttribute('aria-current', 'step');
     captions[current].hidden = false;
@@ -169,19 +167,18 @@
     queued = true;
   }
   function layout() {
-    travel = reduced.matches || short.matches ? 0 : last * Math.round($('.frame').offsetHeight * .72);
-    story.style.setProperty('--travel', travel + 'px');
+    travel = Math.max(0, story.offsetHeight - $('.stage').offsetHeight);
     $('.begin').firstChild.textContent = travel ? 'Scroll to dine ' : 'First course ';
     $('.begin .icon').classList.toggle('down', Boolean(travel));
     lastPosition = -1;
-    if (!travel) serve(Math.max(0, current));
+    if (!travel) serve(current);
     update();
   }
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('pageshow', schedule);
   reduced.addEventListener('change', layout);
   short.addEventListener('change', layout);
-  new ResizeObserver(layout).observe($('.frame'));
+  new ResizeObserver(layout).observe(story);
   layout();
 
   const formats = [...document.querySelectorAll('.formats details')];

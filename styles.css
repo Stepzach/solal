@@ -112,7 +112,11 @@ nav a[aria-current], .join[aria-current] { color: var(--wine); }
 [data-theme="dark"] .theme::before { transform: translateX(33px); }
 
 /* The plate and food share the same coordinate system as the photograph. */
-.story { --travel: 0px; height: calc(var(--frame) + var(--strip) + var(--travel)); }
+/* Reserve the scroll distance before the browser restores a saved position. */
+.story { height: calc(var(--frame) + var(--strip)); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .story { height: calc(var(--frame) * 3.88 + var(--strip)); }
+}
 .stage {
   position: sticky;
   top: var(--bar);
@@ -174,7 +178,7 @@ nav a[aria-current], .join[aria-current] { color: var(--wine); }
 }
 .main-course { background-position: 100% 0; }
 .dessert { background-position: 0 100%; width: 62%; height: 62%; }
-.crumbs { background-position: 100% 100%; }
+.crumbs { background-position: 100% 100%; top: 22%; width: 72%; height: 72%; }
 .parting { font: 400 7.35cqw/1.04 var(--serif); letter-spacing: -.04em; padding-bottom: 8cqw; color: var(--wine); }
 .course-bar {
   display: grid;
@@ -188,7 +192,7 @@ nav a[aria-current], .join[aria-current] { color: var(--wine); }
 .steps button { display: grid; place-items: center; padding-inline: 6px; height: 42px; }
 .steps button::before { content: ""; width: 7px; height: 7px; background: var(--line); border-radius: 8px; transition: width .3s, background-color .3s; }
 .steps button[aria-current]::before { width: 24px; background: var(--wine); }
-.captions > * { min-height: 44px; justify-content: center; text-align: center; line-height: 1.15; animation: appear .32s ease-out; }
+.captions > * { margin-inline: auto; min-height: 44px; justify-content: center; text-align: center; line-height: 1.15; animation: appear .32s ease-out; }
 .captions .icon { width: 19px; height: 19px; color: var(--wine); margin-top: -3px; }
 @keyframes appear { from { opacity: 0; transform: translateY(4px); } }
 @media (max-aspect-ratio: 9/10) {
@@ -324,9 +328,9 @@ footer { padding: 24px 0 36px; border-top: 1px dashed var(--line); color: var(--
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span + span { transform: translateY(-3.25px) rotate(-45deg); }
   nav { gap: 0; }
-  .site-header:has(.menu-toggle[hidden]) .bar { flex-wrap: wrap; padding-block: 12px; }
-  .site-header:has(.menu-toggle[hidden]) nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 16px; }
-  .site-header:has(.menu-toggle:not([hidden])) nav {
+  html:not(.js) .bar { flex-wrap: wrap; padding-block: 12px; }
+  html:not(.js) nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 16px; }
+  .js nav {
     position: fixed;
     display: flex;
     flex-direction: column;
@@ -341,7 +345,7 @@ footer { padding: 24px 0 36px; border-top: 1px dashed var(--line); color: var(--
     transform: translateY(-8px);
     transition: visibility .23s, opacity .23s, transform .23s;
   }
-  .menu-open .site-header:has(.menu-toggle:not([hidden])) nav { opacity: 1; visibility: visible; transform: none; }
+  .js.menu-open nav { opacity: 1; visibility: visible; transform: none; }
   nav a { border-bottom: 1px dashed var(--line); padding-block: 14px; }
   nav .mobile-only { display: flex; align-items: center; gap: 6px; color: var(--wine); }
   .reel a { flex-basis: calc((100% - 32px) / 3); }
@@ -398,10 +402,17 @@ footer { padding: 24px 0 36px; border-top: 1px dashed var(--line); color: var(--
   footer { font-size: 12px; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
-  :root { --bar: 54px; --strip: 58px; --frame: min(var(--width) * .56, max(305px, 100svh - var(--bar) - var(--strip))); }
-  .story { height: auto; }
+  :root { --bar: 54px; --strip: 58px; --frame: min(var(--width) * .56, max(235px, 100svh - var(--bar) - var(--strip))); }
+  .js .story { height: auto; }
   .stage { position: static; }
-  .welcome p + p { font-size: 4cqw; }
+  .welcome p + p { font-size: max(11px, 4cqw); }
+  .captions { font-size: 16px; }
+  .steps button { padding-inline: 4px; }
+  .course-bar { grid-template-rows: auto; }
+}
+@media (max-width: 600px) and (max-height: 520px) and (orientation: landscape) {
+  :root { --strip: 68px; }
+  .course-bar { grid-template-rows: 40px 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
